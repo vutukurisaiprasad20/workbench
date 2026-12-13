@@ -1,0 +1,49 @@
+/* Raven stays beside Workbench while its own history and transcript scroll. */
+body.brain-dock-open{--raven-width:clamp(348px,29vw,460px)}
+body.brain-dock-open>.layout{margin-inline-end:var(--raven-width);min-width:0}
+body.brain-dock-open .topright,body.brain-dock-open .workbench-page-header{flex-wrap:wrap;max-width:100%}
+html body #acmei-assistant[open]{display:grid;position:fixed;inset:0 0 0 auto;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100dvh;max-height:100dvh;width:var(--raven-width);border:0;border-inline-start:1px solid var(--line);border-radius:0;z-index:170;box-shadow:none;margin:0;background:var(--light)}
+html body #acmei-assistant [hidden]{display:none!important}
+html body #acmei-assistant .assistant-thread{min-height:0;grid-template-rows:auto auto minmax(90px,1fr) auto auto auto;gap:.55rem;padding:.85rem;overflow:auto;align-content:start}
+html body #acmei-assistant .assistant-thread-header{flex-wrap:wrap;gap:.4rem}
+html body #acmei-assistant .assistant-thread-header h2{font-size:1.1rem;line-height:1.3;max-height:3.9em;overflow:auto}
+html body #acmei-assistant .assistant-chat-title{order:-1;flex:1 0 100%}
+html body #acmei-assistant .assistant-title-buttons{flex:1;margin-right:.12rem}
+html body #acmei-assistant button{padding:.42rem .65rem;min-height:32px;font-size:13px}
+html body #acmei-assistant .assistant-history-toggle{display:inline-block}
+html body #acmei-assistant .assistant-history{display:none}
+html body #acmei-assistant.assistant-history-open .assistant-history{display:grid;position:absolute;inset:6.6rem auto .5rem .55rem;width:min(85%,18rem);border:1px solid var(--line);border-radius:12px;z-index:3;box-shadow:var(--shadow);background:var(--white)}
+html body #acmei-assistant .assistant-transcript{padding:.2rem;min-height:0;scroll-behavior:auto;overflow:auto;overflow-wrap:anywhere}
+html body #acmei-assistant .assistant-message,html body #acmei-assistant .assistant-active-result{padding:.72rem;margin:.35rem 0;max-width:100%;line-height:1.55}
+html body #acmei-assistant .assistant-message-user{margin-left:1.2rem;background:var(--tealp)}
+html body #acmei-assistant .assistant-message-user>strong{display:none}
+html body #acmei-assistant .assistant-active-result>*{overflow-wrap:anywhere;white-space:pre-line}
+html body #acmei-assistant .assistant-active-result :is(ol,ul){padding-left:1.2rem}
+html body #acmei-assistant .assistant-active-result li{margin-bottom:.5rem}
+html body #acmei-assistant a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+html body #acmei-assistant form{display:grid;grid-template-columns:minmax(0,1fr);background:var(--white);padding:.6rem;gap:.4rem}
+html body #acmei-assistant form>.actions{grid-column:1;justify-content:space-between}
+html body #acmei-assistant form>.actions button{min-height:36px}
+html body #acmei-assistant #acmei-ai-input{font-size:14px;min-height:3.6rem;padding:.55rem}
+html body #acmei-assistant form>label,html body #acmei-assistant .assistant-key-hint{display:none}
+html body #acmei-assistant #raven-whatif-launch{margin:0;width:auto;min-height:32px}
+.raven-start{display:grid;gap:.55rem;padding:1rem .35rem}
+.raven-start strong{margin:0 0 .5rem;font-size:1.1rem}
+.raven-start button{text-align:left}
+#raven-needs-attention{background:var(--white)}
+#raven-audio{display:grid;gap:.45rem;max-height:31vh;overflow:auto;grid-column:1}
+#raven-audio .rv-line{display:flex;gap:.35rem;flex-wrap:wrap}
+#raven-audio select{flex:1;min-width:0;font-size:13px;padding:.32rem}
+#raven-audio label{display:flex;align-items:center;gap:.45rem}
+#raven-audio input{width:auto}
+#raven-audio audio{width:100%;height:36px}
+#raven-audio small{color:var(--sub)}
+#raven-audio button{font-size:12px}
+#raven-api-settings input[type=checkbox]{width:auto}
+@media(max-width:899px){
+ body.brain-dock-open>.layout{margin-inline-end:0;padding-bottom:min(66dvh,540px)}
+ html body #acmei-assistant[open]{inset:auto .35rem .35rem;width:auto;height:min(66dvh,540px);max-height:calc(100dvh - .7rem);border:1px solid var(--line);border-radius:16px;box-shadow:0 -5px 22px #13254024}
+ html body #acmei-assistant .assistant-thread{padding:.55rem;gap:.3rem}
+ html body #acmei-assistant .assistant-thread-header button{padding:.25rem .45rem;font-size:12px}
+ html body #acmei-assistant:has(#raven-audio:not([hidden]))[open]{height:calc(100dvh - .7rem)}
+}

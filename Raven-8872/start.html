@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACMEI Workbench · Open workspace</title><style>
+body{font:16px/1.55 system-ui;margin:0;background:#eef3f8;color:#172e45}main{margin:10vh auto;max-width:640px;background:white;border:1px solid #d5dfeb;padding:clamp(20px,5vw,48px);border-radius:16px}
+h1{line-height:1.15}small{font-weight:700;color:#435979}a{color:#2c4898}a:first-of-type{display:inline-block;padding:12px 18px;background:#203e78;color:white;text-decoration:none;border-radius:8px;margin:8px 0}
+</style></head><body><main>
+<small>ACMEI / WORKBENCH · LOCAL</small>
+<h1>Check your workspace</h1>
+<p id="status">Looking for your saved workspace in this browser.</p>
+<div id="options" hidden>
+<p>If you normally work in another Edge profile, switch to that profile first. On a new device, restore the verified export before you start. The restore tool checks that storage is empty.</p>
+<a href="/workbench-transfer-20261212.html">Open local restore</a>
+<p><a href="/?workspace=acmei-company-1#home">Start without saved records</a> · Saving anything here, including a chat, will block a later restore into this profile.</p>
+</div></main>
+<script>
+try{
+ if(new URLSearchParams(location.search).has('invalid'))throw Error();
+ const saved=localStorage.getItem('acmei-workbench-company-v2');
+ if(!saved){
+  document.getElementById('status').textContent='This profile has no saved ACMEI company workspace.';
+  document.getElementById('options').hidden=false;
+ }else{
+  const data=JSON.parse(saved);
+  if(data.schema!==1||!data.records?.primary||!Object.values(data.records).every(x=>Array.isArray(x?.s?.tasks)&&Array.isArray(x.s.invoices)&&x.demo&&typeof x.s.opp==='string'))throw Error();
+  location.replace('/?workspace=acmei-company-1#home');
+ }
+}catch{
+ document.getElementById('status').textContent='Saved workspace could not be validated. Stop here and check the profile and backup. No data was changed.';
+}
+</script></body></html>
